@@ -7,6 +7,8 @@ public static class DependenciesConfig
         {
             // Add your dependencies here
             builder.Services.AddOPenAiServices();
+            builder.Services.AddCorsServices();
             builder.Services.AddTransient<CourseData>();
+            
         }
 }
