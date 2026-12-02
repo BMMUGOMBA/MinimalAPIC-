@@ -1,6 +1,6 @@
 namespace TheSampleApi.Models;
 
-public class Course
+public class CourseModel
 {
     public int Id { get; set; }
     public bool IsPreorder { get; set; }
