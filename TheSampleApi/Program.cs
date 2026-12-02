@@ -2,9 +2,7 @@ using Scalar.AspNetCore;
 using TheSampleApi.Startup;
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
-
-builder.Services.AddOPenAiServices();
+builder.AddDependencies();
 
 var app = builder.Build();
 
