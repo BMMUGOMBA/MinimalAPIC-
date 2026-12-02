@@ -10,4 +10,5 @@ var app = builder.Build();
 app.UseOpenApi();
 app.UseHttpsRedirection();
 app.AddRootEndpoints();
+app.AddCourseEndpoints();
 app.Run();

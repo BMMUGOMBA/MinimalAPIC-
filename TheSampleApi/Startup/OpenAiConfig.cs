@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+
 using Scalar.AspNetCore;
 
 namespace TheSampleApi.Startup
@@ -15,22 +12,16 @@ namespace TheSampleApi.Startup
 
         public static void UseOpenApi(this WebApplication app)
         {
-            app.MapOpenApi();
-            // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.MapScalarApiReference(options =>
-    {
-        options.Title = "The Sample API";
-        options.Theme = ScalarTheme.BluePlanet;
-        options.Layout = ScalarLayout.Modern;
-        options.HideClientButton = true;
-        
-    });
-}
-        }
+            if (app.Environment.IsDevelopment())
+            {
+                app.MapOpenApi();
 
-        
+                app.MapScalarApiReference(options =>
+                {
+                    options.Title = "The Sample API";
+                    options.HideClientButton = true;
+                });
+            }
+        }
     }
 }
