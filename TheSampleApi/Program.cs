@@ -1,32 +1,16 @@
 using Scalar.AspNetCore;
+using TheSampleApi.Startup;
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
+builder.Services.AddOPenAiServices();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.MapScalarApiReference(options =>
-    {
-        options.Title = "The Sample API";
-        options.Theme = ScalarTheme.BluePlanet;
-        options.Layout = ScalarLayout.Modern;
-        options.HideClientButton = true;
-        
-    });
-}
-
+app.UseOpenApi();
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
-
-app.MapControllers();
+app.MapGet("/", () => "Hello World!");
 
 app.Run();
