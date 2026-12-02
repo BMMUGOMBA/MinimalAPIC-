@@ -1,3 +1,4 @@
+using Scalar.AspNetCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -12,6 +13,14 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference(options =>
+    {
+        options.Title = "The Sample API";
+        options.Theme = ScalarTheme.BluePlanet;
+        options.Layout = ScalarLayout.Modern;
+        options.HideClientButton = true;
+        
+    });
 }
 
 app.UseHttpsRedirection();
