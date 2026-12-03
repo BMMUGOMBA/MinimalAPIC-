@@ -1,6 +1,7 @@
 using TheSampleApi.HealthChecks;
 
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using HealthChecks.UI.Client;
 
 namespace TheSampleApi.Startup;
 
@@ -33,6 +34,11 @@ public static class HealthCheckConfig
        app.MapHealthChecks("health/random", new HealthCheckOptions
         {
             Predicate = check => check.Name == "random_check"
+        });
+
+        app.MapHealthChecks("health/ui", new HealthCheckOptions
+        {
+            ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
         });
     }
 }
