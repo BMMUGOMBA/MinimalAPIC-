@@ -40,5 +40,27 @@ public static class HealthCheckConfig
         {
             ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
         });
+
+        app.MapHealthChecks("health/ui/healthy", new HealthCheckOptions
+        {
+            Predicate = check => check.Name == "healthy_check",
+            ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+        });
+      app.MapHealthChecks("health/ui/degraded", new HealthCheckOptions
+        {
+            Predicate = check => check.Name == "degraded_check",    
+            ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+        });
+      app.MapHealthChecks("health/ui/unhealthy", new HealthCheckOptions
+        {
+            Predicate = check => check.Name == "unhealthy_check",
+            ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+        });
+       app.MapHealthChecks("health/ui/random", new HealthCheckOptions
+        {
+            Predicate = check => check.Name == "random_check",
+            ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+        });
+
     }
 }
